@@ -41,10 +41,13 @@ services:
       # 匿名ボリュームに待避
       - type: volume
         target: /var/www/app/node_modules
+      # 匿名ボリュームに待避
+      - type: volume
+        target: /var/www/app/vendor
     working_dir: /var/www/app
     ports:
       - 5173:5173
-    entrypoint: ["sh", "-c", "bun install && bun dev"]
+    entrypoint: ["sh", "-c", "composer install && bun install && bun dev"]
 
   database:
     image: mysql:9.7
