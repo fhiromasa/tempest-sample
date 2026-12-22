@@ -12,27 +12,39 @@ services:
   # app.localhost
   application:
     build:
-      context: ./docker/application
-      dockerfile: Dockerfile
+      context: .
+      dockerfile: ./docker/application/Dockerfile
+      target: app-server
     volumes:
-      - ./:/var/www/app
+      - type: bind
+        source: ./
+        target: /var/www/app
+      # 匿名ボリュームに待避
+      - type: volume
+        target: /var/www/app/vendor
     expose:
       - 9000
     working_dir: /var/www/app
     environment:
       TZ: Asia/Tokyo
-    entrypoint: ["php-fpm"]
+    entrypoint: ["sh", "-c", "composer install && php-fpm"]
 
   vite-dev-server:
     build:
-      context: ./docker/application
-      dockerfile: Dockerfile
+      context: .
+      dockerfile: ./docker/application/Dockerfile
+      target: vite-dev-server
     volumes:
-      - ./:/var/www/app
+      - type: bind
+        source: ./
+        target: /var/www/app
+      # 匿名ボリュームに待避
+      - type: volume
+        target: /var/www/app/node_modules
     working_dir: /var/www/app
     ports:
       - 5173:5173
-    entrypoint: ["bun", "dev"]
+    entrypoint: ["sh", "-c", "bun install && bun dev"]
 
   database:
     image: mysql:9.7
