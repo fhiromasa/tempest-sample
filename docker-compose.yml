@@ -37,7 +37,7 @@ services:
   database:
     image: mysql:lts
     volumes:
-      - ./docker/database/volume:/var/lib/mysql
+      - mysql-data:/var/lib/mysql
     ports:
       - 3306:3306
     environment:
@@ -58,3 +58,6 @@ services:
     environment:
       - MP_DATABASE=/data/mailpit.db
       - TZ=Asia/Tokyo
+
+volumes:
+  mysql-data:
