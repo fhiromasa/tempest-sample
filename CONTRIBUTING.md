@@ -6,6 +6,9 @@
 - Docker Compose
 
 ```sh
+# create .env file
+cp .env.example .env
+
 # build (option `--no-cache`)
 docker compose build
 
