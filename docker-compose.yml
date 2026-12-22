@@ -54,10 +54,11 @@ services:
       - 1025
     restart: unless-stopped
     volumes:
-      - ./docker/smtp/data:/data:rw
+      - smtp-data:/data:rw
     environment:
       - MP_DATABASE=/data/mailpit.db
       - TZ=Asia/Tokyo
 
 volumes:
   mysql-data:
+  smtp-data:
